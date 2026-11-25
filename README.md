@@ -2,6 +2,8 @@
 
 Oficjalny moduł integracyjny DHL eCommerce (Poland) dla platformy Magento 2. Umożliwia kompleksową obsługę przesyłek kurierskich oraz dostaw do sieci punktów odbioru i automatów paczkowych (DHL POP / Parcel Locker), zarówno na terenie Polski, jak i za granicą.
 
+> **Korzystasz z Hyvä Checkout?** Moduł kompatybilności (wraz z instrukcją instalacji) znajdziesz tutaj: [DHL-eCommerce-Poland/Magento-2-Hyva](https://github.com/DHL-eCommerce-Poland/Magento-2-Hyva).
+
 ---
 
 ## Wymagania systemowe
