@@ -38,10 +38,10 @@ class ConfigProviderTest extends TestCase
             ->method('getUrl')
             ->willReturnCallback(
                 static fn (string $fileId) => match ($fileId) {
-                    'DhlPoland_Dhl::images/logo_dhl_box_pop.png' => 'https://example.com/logo_dhl_box_pop.png',
-                    'DhlPoland_Dhl::images/logo_dhl_pop.png' => 'https://example.com/logo_dhl_pop.png',
-                    'DhlPoland_Dhl::images/logo_dhl_box.png' => 'https://example.com/logo_dhl_box.png',
-                    'DhlPoland_Dhl::images/logo_dhl.png' => 'https://example.com/logo_dhl.png',
+                    'DhlPoland_Dhl::images/logo_dhl_box_pop.svg' => 'https://example.com/logo_dhl_box_pop.svg',
+                    'DhlPoland_Dhl::images/logo_dhl_pop.svg' => 'https://example.com/logo_dhl_pop.svg',
+                    'DhlPoland_Dhl::images/logo_dhl_box.svg' => 'https://example.com/logo_dhl_box.svg',
+                    'DhlPoland_Dhl::images/logo_dhl.svg' => 'https://example.com/logo_dhl.svg',
                     default => '',
                 }
             );
@@ -58,12 +58,12 @@ class ConfigProviderTest extends TestCase
         $this->assertEquals('map', $dhlConfig['deliveryMode']);
         $this->assertTrue($dhlConfig['debug']);
         $this->assertNull($dhlConfig['selectedPoint']);
-        $this->assertEquals('https://example.com/logo_dhl_box_pop.png', $dhlConfig['logos']['dhlpoland_economy_all']);
-        $this->assertEquals('https://example.com/logo_dhl_pop.png', $dhlConfig['logos']['dhlpoland_economy_pop']);
-        $this->assertEquals('https://example.com/logo_dhl_box.png', $dhlConfig['logos']['dhlpoland_economy_box']);
-        $this->assertEquals('https://example.com/logo_dhl.png', $dhlConfig['logos']['dhlpoland_connect_parcelshop']);
-        $this->assertEquals('https://example.com/logo_dhl.png', $dhlConfig['logos']['dhlpoland_connect_packstation']);
-        $this->assertEquals('https://example.com/logo_dhl.png', $dhlConfig['logos']['default']);
+        $this->assertEquals('https://example.com/logo_dhl_box_pop.svg', $dhlConfig['logos']['dhlpoland_economy_all']);
+        $this->assertEquals('https://example.com/logo_dhl_pop.svg', $dhlConfig['logos']['dhlpoland_economy_pop']);
+        $this->assertEquals('https://example.com/logo_dhl_box.svg', $dhlConfig['logos']['dhlpoland_economy_box']);
+        $this->assertEquals('https://example.com/logo_dhl.svg', $dhlConfig['logos']['dhlpoland_connect_parcelshop']);
+        $this->assertEquals('https://example.com/logo_dhl.svg', $dhlConfig['logos']['dhlpoland_connect_packstation']);
+        $this->assertEquals('https://example.com/logo_dhl.svg', $dhlConfig['logos']['default']);
         $this->assertContainsEquals('dhlpoland_economy_all', $dhlConfig['pointMethods']);
         $this->assertContainsEquals('dhlpoland_economy_pop', $dhlConfig['pointMethods']);
         $this->assertContainsEquals('dhlpoland_economy_box', $dhlConfig['pointMethods']);

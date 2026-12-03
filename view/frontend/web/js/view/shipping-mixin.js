@@ -88,8 +88,8 @@ define([
                     return false;
                 }
 
-                var defaultLogoUrl = require.toUrl('DhlPoland_Dhl/images/logo_dhl.png');
-                var boxPopLogoUrl = require.toUrl('DhlPoland_Dhl/images/logo_dhl_box_pop.png');
+                var defaultLogoUrl = require.toUrl('DhlPoland_Dhl/images/logo_dhl.svg');
+                var boxPopLogoUrl = require.toUrl('DhlPoland_Dhl/images/logo_dhl_box_pop.svg');
                 var dhlConfig = (window.checkoutConfig && window.checkoutConfig.shipping && window.checkoutConfig.shipping.dhlpoland) || {};
                 var configuredLogos = dhlConfig.logos || {};
 

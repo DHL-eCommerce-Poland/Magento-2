@@ -82,7 +82,66 @@ define([
         },
 
         /**
-         * Build iframe URL for DHL map modal with recipient country resolution.
+         * Resolve postal code from quote shipping address or checkout form.
+         *
+         * @param {Object|null} address Quote shipping address.
+         * @return {string} Trimmed postal code or empty string.
+         */
+        resolvePostCode: function (address) {
+            var postCode = address && (address.postcode || address.postalCode);
+            if (!postCode) {
+                var $formInput = $('#co-shipping-form input[name="postcode"]');
+                if (!$formInput.length) {
+                    $formInput = $('input[name="postcode"]:visible').first();
+                }
+                postCode = $formInput.val();
+            }
+
+            return typeof postCode === 'string' ? $.trim(postCode) : '';
+        },
+
+        /**
+         * Resolve street address from quote shipping address or checkout form.
+         *
+         * @param {Object|null} address Quote shipping address.
+         * @return {string} Normalized street address or empty string.
+         */
+        resolveStreet: function (address) {
+            var lines = [];
+            var rawStreet = address && address.street;
+
+            if (Array.isArray(rawStreet)) {
+                lines = rawStreet;
+            } else if (typeof rawStreet === 'string' && $.trim(rawStreet)) {
+                lines = [rawStreet];
+            }
+
+            var cleaned = [];
+            for (var i = 0; i < lines.length; i++) {
+                var line = typeof lines[i] === 'string' ? $.trim(lines[i]) : '';
+                if (line) {
+                    cleaned.push(line);
+                }
+            }
+
+            if (!cleaned.length) {
+                var $streetInputs = $('#co-shipping-form input[name^="street["]');
+                if (!$streetInputs.length) {
+                    $streetInputs = $('input[name^="street["]:visible');
+                }
+                $streetInputs.each(function () {
+                    var val = $.trim($(this).val() || '');
+                    if (val) {
+                        cleaned.push(val);
+                    }
+                });
+            }
+
+            return cleaned.join(' ');
+        },
+
+        /**
+         * Build iframe URL for DHL map modal with recipient country and address resolution.
          *
          * @return {string} Map iframe URL.
          */
@@ -143,6 +202,19 @@ define([
                         params.push('show_on_map_parcelshop=T&show_on_map_parcelshop_late=N&show_on_map_parcelstation=N');
                     }
                 }
+            }
+
+            var postCode = this.resolvePostCode(address);
+            var street = this.resolveStreet(address);
+
+            if (postCode) {
+                params.push('postCode=' + encodeURIComponent(postCode));
+            }
+            if (street) {
+                params.push('street=' + encodeURIComponent(street));
+            }
+            if (postCode || street) {
+                params.push('zoom=1');
             }
 
             return params.length ? baseUrl + '?' + params.join('&') : baseUrl;
